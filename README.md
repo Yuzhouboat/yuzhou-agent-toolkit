@@ -29,7 +29,7 @@ you install it.
 
 `address-pr-comment`, `ask-database`, and `airflow-agent` live in private repos. Installing them clones over SSH
 using your own git credentials, so they only install for accounts with access to those repos —
-anyone else adding this marketplace will be able to install `issue-fixer` and `mailbox-triage`
+anyone else adding this marketplace will be able to install `issue-fixer`
 but not those three.
 
 Every plugin here was verified with `claude plugin validate --strict` (manifest correctness) and
@@ -39,7 +39,6 @@ the skills it declares) before being listed.
 ### Plugins
 
 - **issue-fixer** — fixes GitHub issues end-to-end: investigates, implements a fix, and opens a PR. Source: [Yuzhouboat/issue-fixer](https://github.com/Yuzhouboat/issue-fixer).
-- **mailbox-triage** — triages an email inbox (Exchange or Gmail) with automated classification, filing, and session draft reports. Source: [Yuzhouboat/mailbox-triage](https://github.com/Yuzhouboat/mailbox-triage).
 - **address-pr-comment** — works through a GitHub PR's outstanding review feedback: fetch, fix, reply, resolve. Source: [Yuzhouboat/address-pr-comment](https://github.com/Yuzhouboat/address-pr-comment) (private).
 - **ask-database** — connects Claude Code to the remote Ask Database MCP server (`https://askdb.yliumono.click/mcp`): read-only SQL over MySQL and Redshift through their official MCP servers, plus a shared server-side table wiki that records user statements. Needs `ASK_DATABASE_TOKEN` set in your environment (ask the server owner). Claude Code only. Source: [Yuzhouboat/ask-database](https://github.com/Yuzhouboat/ask-database) (private).
 - **airflow-agent** — authors production-ready Airflow DAGs (`authoring-dags`), and audits and debugs failed DAG runs into canonical GitHub issues and draft fix PRs (`auditing-dags`, `debugging-dags`). Source: [Yuzhouboat/airflow-agent](https://github.com/Yuzhouboat/airflow-agent) (private).
@@ -60,7 +59,6 @@ Each plugin repo carries its own `.codex-plugin/plugin.json` manifest alongside 
 ```bash
 codex plugin marketplace add git@github.com:Yuzhouboat/yuzhou-agent-toolkit.git
 codex plugin add issue-fixer@yuzhou-agent-toolkit
-codex plugin add mailbox-triage@yuzhou-agent-toolkit
 codex plugin add address-pr-comment@yuzhou-agent-toolkit
 codex plugin add airflow-agent@yuzhou-agent-toolkit
 ```
